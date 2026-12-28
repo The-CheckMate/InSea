@@ -38,8 +38,12 @@ jobs:
             printf '%s\n' "$BODY" | tr -d '\r' |
               awk -v title="### $1" '
                 /^### (종류|기능명|📝 내용|✅ 할 일|🔗 참고)$/ {show = ($0 == title); next}
-                show && !(NF == 0 && !started) {started = 1; print}
-              ' | sed 's/^_No response_$//'
+                show && (NF || n) {line[++n] = $0; if (NF) last = n}
+                END {
+                  if (last == 1 && line[1] == "_No response_") exit
+                  for (i = 1; i <= last; i++) print line[i]
+                }
+              '
           }
           type=$(field "종류" | sed 's/ .*//')  # "feat (새 기능)"에서 feat만 쓴다.
           name=$(field "기능명" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
@@ -66,7 +70,7 @@ jobs:
 
           branch=
           if [ -n "$name" ]; then
-            if ! printf '%s' "$name" | grep -Eqx '[a-z0-9]+(-[a-z0-9]+)*'; then
+            if ! [[ "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
               gh issue comment "$NUMBER" --repo "$REPO" --body "브랜치를 만들지 못했습니다. 이슈를 수정해 기능명을 영어 소문자, 숫자, 하이픈으로만 적어 주세요. 예: \`species-search\`"
               exit 0
             fi
@@ -76,6 +80,8 @@ jobs:
             if [ -z "$branch" ]; then
               branch="$type/$NUMBER-$name"
               # 이슈 오른쪽 Development 칸에 연결된 브랜치를 만든다.
+              # gh가 브랜치를 만든 뒤 로컬 git 설정에도 기록하므로, 빈 저장소가 없으면 오류로 멈춘다.
+              git init -q
               gh issue develop "$NUMBER" --repo "$REPO" --base develop --name "$branch"
             fi
             if [ -z "$ASSIGNEES" ]; then
