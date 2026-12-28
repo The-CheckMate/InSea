@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Add assignee, label and issue number
+        shell: bash  # 파이프 앞쪽 명령이 실패해도 작업이 실패로 표시되게 한다.
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
