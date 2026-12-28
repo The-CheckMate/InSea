@@ -1,9 +1,10 @@
-name: 작업
-description: 개발할 기능이나 고칠 문제
+name: 🎣 작업
+description: 개발할 기능, 고칠 문제, 논의할 내용
 body:
   - type: markdown
     attributes:
-      value: "제목에는 무엇을 할지 한 문장으로 적습니다. 예: 어종 이름으로 검색하는 기능 추가"
+      value: |
+        **제목**에는 무엇을 할지 한 문장으로 적습니다. 예: 어종 이름으로 검색하는 기능 추가
   - type: dropdown
     id: type
     attributes:
@@ -24,14 +25,19 @@ body:
       description: 영어 소문자, 숫자, 하이픈만. 적으면 브랜치가 생기고 내가 담당자로 지정됩니다. 논의용 이슈는 비워 둡니다.
       placeholder: species-search
   - type: textarea
+    id: description
+    attributes:
+      label: 📝 내용
+      description: 무엇을, 왜 하는지. 제목으로 충분하면 비워 둡니다.
+  - type: textarea
     id: todo
     attributes:
-      label: 할 일
+      label: ✅ 할 일
       value: "- [ ] "
     validations:
       required: true
   - type: textarea
     id: reference
     attributes:
-      label: 참고
-      description: 피그마 화면, API 명세서 링크 등
+      label: 🔗 참고
+      description: 피그마 화면, API 명세서 링크 등. 없으면 비워 둡니다.
