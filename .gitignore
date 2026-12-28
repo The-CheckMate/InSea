@@ -1,0 +1,28 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+
+# 백엔드
+be/build/
+be/.gradle/
+be/bin/
+be/out/
+
+# 모바일 앱
+node_modules/
+fe/.expo/
+fe/dist/
+
+# IDE, OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 로그
+*.log
