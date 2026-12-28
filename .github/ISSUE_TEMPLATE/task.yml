@@ -1,6 +1,9 @@
 name: 작업
 description: 개발할 기능이나 고칠 문제
 body:
+  - type: markdown
+    attributes:
+      value: "제목에는 무엇을 할지 한 문장으로 적습니다. 예: 어종 이름으로 검색하는 기능 추가"
   - type: dropdown
     id: type
     attributes:
@@ -18,7 +21,7 @@ body:
     id: name
     attributes:
       label: 기능명
-      description: 영어 소문자, 숫자, 하이픈만. 적으면 브랜치가 자동으로 생기고, 비우면 만들지 않습니다.
+      description: 영어 소문자, 숫자, 하이픈만. 적으면 브랜치가 생기고 내가 담당자로 지정됩니다. 논의용 이슈는 비워 둡니다.
       placeholder: species-search
   - type: textarea
     id: todo
