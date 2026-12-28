@@ -70,8 +70,8 @@ jobs:
             branch=$(gh api --paginate "repos/$REPO/branches" --jq '.[].name' | grep -m1 -E "^[a-z]+/$NUMBER-" || true)
             if [ -z "$branch" ]; then
               branch="$type/$NUMBER-$name"
-              sha=$(gh api "repos/$REPO/git/ref/heads/develop" --jq '.object.sha')
-              gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" --silent
+              # 이슈 오른쪽 Development 칸에 연결된 브랜치를 만든다.
+              gh issue develop "$NUMBER" --repo "$REPO" --base develop --name "$branch"
             fi
             if [ -z "$ASSIGNEES" ]; then
               gh api "repos/$REPO/issues/$NUMBER/assignees" -f "assignees[]=$AUTHOR" --silent
@@ -84,8 +84,5 @@ jobs:
               content=$(field "$title")
               if [ -n "$content" ]; then printf '### %s\n\n%s\n\n' "$title" "$content"; fi
             done
-            if [ -n "$branch" ]; then
-              printf '### 🌿 브랜치\n\n```bash\ngit fetch origin\ngit switch %s\n```\n' "$branch"
-            fi
           } > body.md
           gh api -X PATCH "repos/$REPO/issues/$NUMBER" -F body=@body.md --silent
