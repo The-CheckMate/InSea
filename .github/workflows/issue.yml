@@ -36,7 +36,7 @@ jobs:
                 show && !(NF == 0 && !started) {started = 1; print}
               ' | sed 's/^_No response_$//'
           }
-          type=$(field "종류")
+          type=$(field "종류" | sed 's/ .*//')  # "feat (새 기능)"에서 feat만 쓴다.
           name=$(field "기능명" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
 
           # 양식을 쓰지 않은 이슈는 넘어간다.
