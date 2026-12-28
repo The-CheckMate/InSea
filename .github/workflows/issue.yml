@@ -13,8 +13,6 @@ concurrency:
 
 jobs:
   setup:
-    # 저장소를 공개한 뒤에는 팀원이 만든 이슈에만 실행한다.
-    if: github.event.repository.private || contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,6 +26,13 @@ jobs:
           ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ' ') }}
           LABELS: ${{ join(github.event.issue.labels.*.name, ' ') }}
         run: |
+          # 공개 저장소라 누구나 이슈를 만들 수 있으므로, 쓰기 권한이 있는 팀원의 이슈에만 실행한다.
+          permission=$(gh api "repos/$REPO/collaborators/$AUTHOR/permission" --jq .permission)
+          case "$permission" in
+            admin|write) ;;
+            *) exit 0 ;;
+          esac
+
           # 양식에서 칸 하나의 내용을 꺼낸다. 비운 칸은 빈 값으로 돌려준다.
           field() {
             printf '%s\n' "$BODY" | tr -d '\r' |
