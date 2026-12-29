@@ -20,12 +20,13 @@ const directColors = [
 
 // 0과 구분선에 쓰는 1은 허용한다.
 // spacing.md * 2나 width / 3처럼 곱하거나 나누는 계산은 허용한다.
+const sizeExpression =
+  ':matches(ConditionalExpression, LogicalExpression, UnaryExpression, BinaryExpression[operator=/^[+-]$/], CallExpression[callee.object.name="Math"][callee.property.name=/^(max|min)$/])';
+// wide ? -8 : -16처럼 계산식 안에 있는 숫자도 5단계까지 찾는다.
 const sizeValue = (parent) =>
-  [
-    `${parent} > Literal[value>1]`,
-    `${parent} > UnaryExpression > Literal[value>1]`,
-    `${parent} > :matches(ConditionalExpression, LogicalExpression, BinaryExpression[operator=/^[+-]$/]) > Literal[value>1]`,
-  ].join(', ');
+  [0, 1, 2, 3, 4, 5]
+    .map((depth) => `${parent} > ${`${sizeExpression} > `.repeat(depth)}Literal[value>1]`)
+    .join(', ');
 
 const sizeProperty =
   '/^((min|max)?(Height|Width)|height|width|(padding|margin)(Top|Right|Bottom|Left|Start|End|Horizontal|Vertical)?|(row|column)?Gap|gap|border(Top|Bottom)?(Left|Right|Start|End)?Radius|fontSize|lineHeight)$/';
