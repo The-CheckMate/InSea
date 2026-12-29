@@ -13,8 +13,29 @@
 
 - [Node.js](https://nodejs.org) 24
 - Java 17 (JDK). `JAVA_HOME`이 Java 17 폴더를 가리켜야 합니다.
-- [Android Studio](https://developer.android.com/studio). SDK를 설치하고 `ANDROID_HOME`에 SDK 폴더를 적습니다.
+- [Android Studio](https://developer.android.com/studio). SDK Manager에서 SDK Platform 37.0과 Build-Tools 37.0.0을 설치하고, `ANDROID_HOME`에 SDK 폴더를 적습니다.
 - 에뮬레이터, 또는 USB 디버깅을 켠 안드로이드 휴대폰
+
+#### Windows에서 한 번만 하는 설정
+
+하지 않으면 `Filename longer than 260 characters` 에러로 빌드가 실패합니다. macOS는 필요 없습니다.
+
+1. PowerShell을 관리자 권한으로 열고 긴 경로를 켭니다.
+
+   ```powershell
+   New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+   ```
+
+2. Android Studio의 SDK Manager > SDK Tools에서 "Show Package Details"를 켜고 CMake 3.31.6을 설치합니다.
+3. `C:\Users\사용자이름\.gradle\gradle.properties`에 아래 한 줄을 추가합니다. 파일이 없으면 새로 만듭니다.
+
+   ```properties
+   android.cmakeVersion=3.31.6
+   ```
+
+저장소는 `C:\Users\사용자이름\InSea`처럼 짧은 경로에 받습니다. 이미 빌드에 실패했다면 `fe/android` 폴더를 지우고 다시 실행합니다. 그래도 같은 에러가 나면 컴퓨터를 다시 시작합니다.
+
+자세한 설명: [Expo 문서](https://docs.expo.dev/troubleshooting/windows-long-paths/)
 
 ### 실행
 
