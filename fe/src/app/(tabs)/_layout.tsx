@@ -1,10 +1,10 @@
 import { Tabs } from 'expo-router';
-import type { LucideIcon } from 'lucide-react-native';
-import CalendarOff from 'lucide-react-native/icons/calendar-off';
-import CirclePlus from 'lucide-react-native/icons/circle-plus';
-import FishSymbol from 'lucide-react-native/icons/fish-symbol';
-import House from 'lucide-react-native/icons/house';
-import UserRound from 'lucide-react-native/icons/user-round';
+import type { Icon } from 'phosphor-react-native';
+import { CalendarSlashIcon } from 'phosphor-react-native/src/icons/CalendarSlash';
+import { FishSimpleIcon } from 'phosphor-react-native/src/icons/FishSimple';
+import { HouseIcon } from 'phosphor-react-native/src/icons/House';
+import { PlusCircleIcon } from 'phosphor-react-native/src/icons/PlusCircle';
+import { UserIcon } from 'phosphor-react-native/src/icons/User';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -12,12 +12,12 @@ import { colors, size, spacing } from '@/theme';
 
 const TAB_BAR_HEIGHT = 64; // 피그마 홈 화면의 하단 메뉴 높이
 
-const tabs: { name: string; title: string; Icon: LucideIcon }[] = [
-  { name: 'index', title: '홈', Icon: House },
-  { name: 'closed-season', title: '금어기', Icon: CalendarOff },
-  { name: 'record', title: '기록', Icon: CirclePlus },
-  { name: 'species', title: '도감', Icon: FishSymbol },
-  { name: 'my-page', title: '내 정보', Icon: UserRound },
+const tabs: { name: string; title: string; Icon: Icon }[] = [
+  { name: 'index', title: '홈', Icon: HouseIcon },
+  { name: 'closed-season', title: '금어기', Icon: CalendarSlashIcon },
+  { name: 'record', title: '기록', Icon: PlusCircleIcon },
+  { name: 'species', title: '도감', Icon: FishSimpleIcon },
+  { name: 'my-page', title: '내 정보', Icon: UserIcon },
 ];
 
 export default function TabsLayout() {
@@ -27,6 +27,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarLabelPosition: 'below-icon', // 넓은 화면에서도 글자를 아이콘 아래에 둔다.
         tabBarStyle: {
           height: TAB_BAR_HEIGHT + bottom,
           paddingTop: spacing.xxs,

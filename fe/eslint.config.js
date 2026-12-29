@@ -51,9 +51,9 @@ module.exports = defineConfig([
             },
             {
               // 한꺼번에 불러오면 아이콘 전체가 앱에 들어가 용량이 커진다.
-              name: 'lucide-react-native',
+              name: 'phosphor-react-native',
               allowTypeImports: true,
-              message: "'lucide-react-native/icons/아이콘-이름'에서 하나씩 불러오세요.",
+              message: "'phosphor-react-native/src/icons/아이콘이름'에서 하나씩 불러오세요.",
             },
           ],
         },
