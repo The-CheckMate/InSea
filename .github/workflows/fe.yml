@@ -1,0 +1,71 @@
+name: Check app
+
+on:
+  pull_request:
+    paths:
+      - fe/**
+      - .github/workflows/fe.yml
+  push:
+    # 합친 뒤에도 확인하고, 다음 PR이 가져다 쓸 빌드 캐시를 저장한다.
+    branches: [develop]
+    paths:
+      - fe/**
+      - .github/workflows/fe.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fe-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: fe
+
+jobs:
+  check:
+    name: Lint and typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: fe/.nvmrc
+          cache: npm
+          cache-dependency-path: fe/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+
+  android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: fe/.nvmrc
+          cache: npm
+          cache-dependency-path: fe/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - name: Generate android folder
+        run: npx expo prebuild --platform android --no-install
+      - name: Build APK
+        # 화면 코드까지 묶어 확인하려고 release로 빌드한다. 서명은 테스트용이라 스토어에는 올릴 수 없다.
+        working-directory: fe/android
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+      - uses: actions/upload-artifact@v7
+        with:
+          name: insea-test-apk
+          path: fe/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
