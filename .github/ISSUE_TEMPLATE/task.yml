@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **제목:** 무엇을 할지 한 문장으로
+        **제목:** 무엇을 할지 한 문장으로. 앞에 `[feat]` 같은 종류가 자동으로 붙습니다.
 
         > 예: 어종 이름으로 검색하는 기능 추가
   - type: dropdown

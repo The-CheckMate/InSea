@@ -16,11 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Add label, branch and assignee, then tidy up the body
+      - name: Add label, title prefix, branch and assignee, then tidy up the body
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
           AUTHOR: ${{ github.event.issue.user.login }}
           ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ' ') }}
@@ -67,6 +68,12 @@ jobs:
               gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/$old" --silent
             fi
           done
+
+          # 제목 앞에 종류를 붙인다. 예: [feat] 어종 검색. 이미 붙어 있으면 지금 종류로 바꾼다.
+          title="[$type] $(printf '%s' "$TITLE" | sed -E 's/^[[:space:]]*\[(feat|fix|refactor|docs|chore)\][[:space:]]*//I')"
+          if [ "$title" != "$TITLE" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$NUMBER" -f title="$title" --silent
+          fi
 
           branch=
           if [ -n "$name" ]; then
