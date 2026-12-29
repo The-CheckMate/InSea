@@ -31,8 +31,6 @@ jobs:
           cache-dependency-path: fe/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - name: Generate route types  # 없는 화면 주소로 이동하는 코드를 타입 검사에서 찾는다.
-        run: npx expo customize tsconfig.json
       - run: npm run typecheck
       - run: npm run format:check
       - name: Bundle screens

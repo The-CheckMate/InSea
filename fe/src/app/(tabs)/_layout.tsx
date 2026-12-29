@@ -47,6 +47,7 @@ export default function TabsLayout() {
             ),
             tabBarLabel: ({ focused }) => (
               <AppText
+                maxFontSizeMultiplier={1.3} // 휴대폰 글자 크기를 크게 해도 메뉴에서 잘리지 않게 한다.
                 size="xs"
                 weight={focused ? 'bold' : 'regular'}
                 color={focused ? 'primary' : 'textSecondary'}
