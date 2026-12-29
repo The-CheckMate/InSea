@@ -25,6 +25,7 @@
 ## DB
 
 - 테이블은 `src/main/resources/db/migration/`의 Flyway 파일로만 만들고 바꾼다. 이미 합친 파일은 고치지 않고 새 파일을 추가한다.
+- 파일 이름에는 번호 대신 만든 날짜와 시각을 쓴다. 예: `V20261230143000__create_species.sql`
 - DB가 필요한 테스트에는 `@Import(TestDatabase.class)`를 붙인다. 테스트용 DB가 따로 뜨므로 개발용 DB는 바뀌지 않는다.
 
 ## 작업
