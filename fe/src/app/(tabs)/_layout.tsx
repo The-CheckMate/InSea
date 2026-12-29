@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { colors, size, spacing } from '@/theme';
 
-const TAB_BAR_HEIGHT = 64; // 피그마 홈 화면의 하단 메뉴 높이
+const TAB_BAR_HEIGHT = 73; // 피그마 "InSea / 디자인 기준"의 하단 메뉴 높이
 
 const tabs: { name: string; title: string; Icon: Icon }[] = [
   { name: 'index', title: '홈', Icon: HouseIcon },
