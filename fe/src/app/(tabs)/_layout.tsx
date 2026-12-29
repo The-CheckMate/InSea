@@ -47,7 +47,7 @@ export default function TabsLayout() {
               <AppText
                 maxFontSizeMultiplier={1.3} // 휴대폰 글자 크기를 크게 해도 메뉴에서 잘리지 않게 한다.
                 size="xs"
-                weight={focused ? 'bold' : 'regular'}
+                weight={focused ? 'bold' : 'medium'}
                 color={focused ? 'primary' : 'textSecondary'}
               >
                 {title}

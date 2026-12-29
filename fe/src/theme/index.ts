@@ -74,10 +74,11 @@ export const radius = {
 
 export const size = {
   button: 56, // 주요 버튼 높이
-  input: 52, // 입력창 높이
+  input: 52, // 입력창, 검색창 높이
   compactInputHeight: 36, // 작은 입력창 높이
   compactInputWidth: 120, // 작은 입력창 너비
   icon: 24,
+  topBar: 68, // 상단 바 높이
   tabBar: 73, // 하단 메뉴 높이
   touch: 44, // 누를 수 있는 영역의 최소 크기
 } as const;
