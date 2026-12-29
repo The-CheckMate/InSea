@@ -1,3 +1,4 @@
+const { fixupConfigRules } = require('@eslint/compat');
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
@@ -5,8 +6,9 @@ const colorName =
   '/^(light|dark|deep|medium|sky|royal)?(white|black|gr[ae]y|silver|red|green|blue|yellow|orange|gold|purple|violet|pink|brown|navy|teal|cyan)$/i';
 
 const directColors = [
-  // '#195DE5'
+  // '#195DE5', `#195DE5`
   'Literal[value=/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i]',
+  'TemplateElement[value.raw=/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i]',
   // 'rgb(25, 93, 229)', `rgba(0, 0, 0, ${opacity})`
   'Literal[value=/^(rgb|hsl|hwb)a?\\(/i]',
   'TemplateElement[value.raw=/^(rgb|hsl|hwb)a?\\(/i]',
@@ -17,7 +19,8 @@ const directColors = [
 ];
 
 module.exports = defineConfig([
-  expoConfig,
+  // eslint-plugin-react가 아직 ESLint 10을 지원하지 않아 옛 방식의 규칙을 변환해서 쓴다.
+  ...fixupConfigRules(expoConfig),
   {
     ignores: ['.expo/', 'dist/', 'android/', 'ios/', 'expo-env.d.ts'],
   },
