@@ -10,8 +10,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { colors, size, spacing } from '@/theme';
 
-const TAB_BAR_HEIGHT = 73; // 피그마 "InSea / 디자인 기준"의 하단 메뉴 높이
-
 const tabs: { name: string; title: string; Icon: Icon }[] = [
   { name: 'index', title: '홈', Icon: HouseIcon },
   { name: 'closed-season', title: '금어기', Icon: CalendarSlashIcon },
@@ -29,7 +27,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarLabelPosition: 'below-icon', // 넓은 화면에서도 글자를 아이콘 아래에 둔다.
         tabBarStyle: {
-          height: TAB_BAR_HEIGHT + bottom,
+          height: size.tabBar + bottom,
           paddingTop: spacing.xxs,
           backgroundColor: colors.surface,
           borderTopColor: colors.border,

@@ -78,6 +78,7 @@ export const size = {
   compactInputHeight: 36, // 작은 입력창 높이
   compactInputWidth: 120, // 작은 입력창 너비
   icon: 24,
+  tabBar: 73, // 하단 메뉴 높이
   touch: 44, // 누를 수 있는 영역의 최소 크기
 } as const;
 
