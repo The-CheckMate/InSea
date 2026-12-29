@@ -1,0 +1,6 @@
+# 운영체제와 상관없이 줄바꿈을 LF로 통일한다.
+* text=auto eol=lf
+
+# Windows 실행 파일은 CRLF여야 한다.
+*.bat text eol=crlf
+*.cmd text eol=crlf
