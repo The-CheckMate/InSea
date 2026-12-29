@@ -31,14 +31,19 @@ const sizeValue = (parent) =>
 const sizeProperty =
   '/^((min|max)?(Height|Width)|height|width|(padding|margin)(Top|Right|Bottom|Left|Start|End|Horizontal|Vertical)?|(row|column)?Gap|gap|border(Top|Bottom)?(Left|Right|Start|End)?Radius|fontSize|lineHeight)$/';
 
+// 사진 크기나 물때 높이 같은 데이터는 막지 않도록 스타일을 적는 곳만 확인한다.
+// StyleSheet.create({ ... }), style={{ ... }}, tabBarStyle: { ... }
+const styleObject =
+  ':matches(CallExpression[callee.object.name="StyleSheet"], JSXAttribute[name.name=/style$/i], Property[key.name=/style$/i])';
+
 const directSizes = [
   // { height: 64 }, { marginTop: -8 }, { padding: wide ? 24 : 16 }
-  sizeValue(`Property[key.name=${sizeProperty}]`),
+  sizeValue(`${styleObject} Property[key.name=${sizeProperty}]`),
   // <HouseIcon size={20} />
   sizeValue('JSXAttribute[name.name=/^(size|width|height)$/] > JSXExpressionContainer'),
-  // const TAB_BAR_HEIGHT = 64. 파고와 조위의 높이는 크기가 아니므로 제외한다.
+  // const TAB_BAR_HEIGHT = 64. 파고, 물때, 사진의 값은 화면 크기가 아니므로 제외한다.
   sizeValue(
-    'VariableDeclarator[id.name=/^(?!.*(wave|tide)).*(height|width|padding|margin|gap|radius|(icon|font)_?size)$/i]',
+    'VariableDeclarator[id.name=/^(?!.*(wave|tide|photo)).*(height|width|padding|margin|gap|radius|(icon|font)_?size)$/i]',
   ),
 ];
 
