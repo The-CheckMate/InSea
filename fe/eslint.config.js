@@ -18,6 +18,29 @@ const directColors = [
   `JSXAttribute[name.name=/(color|^fill|^stroke)$/i] Literal[value=${colorName}]`,
 ];
 
+// 0과 구분선에 쓰는 1은 허용한다.
+// spacing.md * 2나 width / 3처럼 곱하거나 나누는 계산은 허용한다.
+const sizeValue = (parent) =>
+  [
+    `${parent} > Literal[value>1]`,
+    `${parent} > UnaryExpression > Literal[value>1]`,
+    `${parent} > :matches(ConditionalExpression, LogicalExpression, BinaryExpression[operator=/^[+-]$/]) > Literal[value>1]`,
+  ].join(', ');
+
+const sizeProperty =
+  '/^((min|max)?(Height|Width)|height|width|(padding|margin)(Top|Right|Bottom|Left|Start|End|Horizontal|Vertical)?|(row|column)?Gap|gap|border(Top|Bottom)?(Left|Right|Start|End)?Radius|fontSize|lineHeight)$/';
+
+const directSizes = [
+  // { height: 64 }, { marginTop: -8 }, { padding: wide ? 24 : 16 }
+  sizeValue(`Property[key.name=${sizeProperty}]`),
+  // <HouseIcon size={20} />
+  sizeValue('JSXAttribute[name.name=/^(size|width|height)$/] > JSXExpressionContainer'),
+  // const TAB_BAR_HEIGHT = 64. 파고와 조위의 높이는 크기가 아니므로 제외한다.
+  sizeValue(
+    'VariableDeclarator[id.name=/^(?!.*(wave|tide)).*(height|width|padding|margin|gap|radius|(icon|font)_?size)$/i]',
+  ),
+];
+
 module.exports = defineConfig([
   // eslint-plugin-react가 아직 ESLint 10을 지원하지 않아 옛 방식의 규칙을 변환해서 쓴다.
   ...fixupConfigRules(expoConfig),
@@ -33,6 +56,11 @@ module.exports = defineConfig([
         ...directColors.map((selector) => ({
           selector,
           message: '색을 직접 쓰지 말고 src/theme의 colors를 사용하세요.',
+        })),
+        ...directSizes.map((selector) => ({
+          selector,
+          message:
+            '크기를 숫자로 쓰지 말고 src/theme의 값을 사용하세요. 필요한 값이 없으면 피그마 디자인 기준에 먼저 추가하세요.',
         })),
       ],
     },
