@@ -1,0 +1,6 @@
+# 실제 서비스에서는 API 문서를 공개하지 않는다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
