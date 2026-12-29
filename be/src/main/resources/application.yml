@@ -1,3 +1,8 @@
 spring:
   application:
     name: insea
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 테이블은 Flyway로만 바꾼다. 엔티티와 테이블이 다르면 서버가 켜지지 않는다.
+      ddl-auto: validate
