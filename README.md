@@ -36,4 +36,9 @@ npm run check    # lint, 타입, 코드 모양 검사
 npm run format   # 코드 모양 정리
 ```
 
-PR을 올리면 GitHub에서 같은 검사와 안드로이드 빌드를 실행합니다. 만들어진 테스트용 앱은 PR의 **Checks > Check app > Artifacts**에서 7일 동안 받을 수 있습니다.
+PR을 올리면 GitHub에서 같은 검사를 하고, 화면 코드가 앱으로 묶이는지도 확인합니다.
+
+안드로이드 앱 빌드는 시간이 오래 걸려 아래 경우에만 실행합니다. 만들어진 테스트용 앱은 **Actions > Build Android app**의 실행 기록에서 7일 동안 받을 수 있습니다.
+
+- 라이브러리, `app.json`, `assets/`, 빌드 설정을 바꾼 PR
+- `fe/`를 바꾼 PR을 `develop`에 합친 뒤
