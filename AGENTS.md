@@ -10,7 +10,7 @@
 
 ## 작업 순서
 
-1. 이슈를 먼저 만든다.
+1. 이슈를 먼저 만든다. 브랜치가 필요하면 기능명을 꼭 적는다. 비우면 브랜치가 생기지 않는다.
 2. 이슈에 적은 기능명으로 브랜치가 자동으로 생긴다. 새로 만들지 말고 그 브랜치에서 작업한다. 예: `feat/12-species-search`
 3. 커밋 메시지와 PR 제목은 영어로 쓰고 feat, fix, refactor, docs, chore 중 하나로 시작한다. 예: `feat: add species search API`
 4. PR을 올리기 전에 `insea-review` skill로 바뀐 코드를 검토한다.

@@ -14,10 +14,11 @@ PR을 올리기 전에 내 컴퓨터에서 하는 검토다. Claude Code와 Code
 ```bash
 git fetch origin
 git diff "$(git merge-base origin/develop HEAD)"
-git ls-files --others --exclude-standard
+git status --short --untracked-files=all
 ```
 
-- 새 파일은 `git diff`에 나오지 않으므로 직접 열어 읽는다.
+- 새 파일(`??`)은 `git diff`에 나오지 않으므로 직접 열어 읽는다.
+- 커밋하지 않은 변경이 있으면 `git diff "$(git merge-base origin/develop HEAD)" HEAD`로 커밋한 내용도 따로 확인한다. PR에는 커밋한 내용만 올라간다.
 - `git fetch`가 실패하면 가지고 있는 `origin/develop`으로 비교하고, 그 사실을 결과에 적는다.
 - 바뀐 것이 없으면 그렇게 알리고 끝낸다.
 
