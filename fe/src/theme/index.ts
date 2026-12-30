@@ -72,6 +72,11 @@ export const radius = {
   full: 999, // 선택 시간, 원형
 } as const;
 
+export const borderWidth = {
+  sm: 1, // 입력창 테두리, 구분선
+  md: 2, // 선택하거나 펼친 카드, 점선, 체크박스
+} as const;
+
 export const size = {
   button: 56, // 주요 버튼 높이
   input: 52, // 입력창, 검색창 높이
