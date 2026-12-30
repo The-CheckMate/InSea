@@ -23,9 +23,9 @@ const directColors = [
 const sizeExpression =
   ':matches(ConditionalExpression, LogicalExpression, UnaryExpression, BinaryExpression[operator=/^[+-]$/], CallExpression[callee.object.name="Math"][callee.property.name=/^(max|min)$/])';
 // wide ? -8 : -16처럼 계산식 안에 있는 숫자도 5단계까지 찾는다.
-const sizeValue = (parent) =>
+const sizeValue = (parent, allowed = 1) =>
   [0, 1, 2, 3, 4, 5]
-    .map((depth) => `${parent} > ${`${sizeExpression} > `.repeat(depth)}Literal[value>1]`)
+    .map((depth) => `${parent} > ${`${sizeExpression} > `.repeat(depth)}Literal[value>${allowed}]`)
     .join(', ');
 
 const sizeProperty =
@@ -39,6 +39,8 @@ const styleObject =
 const directSizes = [
   // { height: 64 }, { marginTop: -8 }, { padding: wide ? 24 : 16 }
   sizeValue(`${styleObject} Property[key.name=${sizeProperty}]`),
+  // { borderWidth: 1 }. 테두리 굵기는 1도 막는다.
+  sizeValue(`${styleObject} Property[key.name=/^border\\w*Width$/]`, 0),
   // <HouseIcon size={20} />
   sizeValue('JSXAttribute[name.name=/^(size|width|height)$/] > JSXExpressionContainer'),
   // const TAB_BAR_HEIGHT = 64. 파고, 물때, 사진의 값은 화면 크기가 아니므로 제외한다.
