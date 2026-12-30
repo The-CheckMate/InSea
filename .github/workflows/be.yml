@@ -1,0 +1,32 @@
+name: Check server
+
+on:
+  pull_request:
+    paths:
+      - be/**
+      - .github/workflows/be.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: be-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: be
+
+jobs:
+  check:
+    name: Check format, build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: gradle
+      - run: ./gradlew build

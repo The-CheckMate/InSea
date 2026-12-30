@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: insea
+  flyway:
+    # 먼저 만든 파일을 나중에 합쳐도 실행한다. 여러 명이 동시에 테이블을 추가하기 때문이다.
+    out-of-order: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 테이블은 Flyway로만 바꾼다. 엔티티와 테이블이 다르면 서버가 켜지지 않는다.
+      ddl-auto: validate

@@ -5,6 +5,7 @@
 | 폴더 | 내용 |
 |---|---|
 | `fe/` | 안드로이드 앱 (React Native, Expo) |
+| `be/` | 서버 (Spring Boot) |
 | `docs/` | ERD, 코드 검토 기준 |
 
 ## 앱 실행하기
@@ -63,3 +64,36 @@ PR을 올리면 GitHub에서 같은 검사를 하고, 화면 코드가 앱으로
 
 - 라이브러리, `app.json`, `assets/`, 빌드 설정을 바꾼 PR
 - `fe/`를 바꾼 PR을 `develop`에 합친 뒤
+
+## 서버 실행하기
+
+### 준비
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/). 개발용 DB를 띄우는 데 씁니다.
+- Java 17 이상. 앱을 실행하려고 설치한 Java 17이면 됩니다. 서버가 쓰는 Java 25는 없으면 자동으로 내려받습니다.
+
+### 실행
+
+Docker Desktop을 먼저 켠 뒤 실행합니다. 개발용 DB도 함께 켜집니다.
+
+```bash
+cd be
+./gradlew bootRun
+```
+
+터미널에 `Started InSeaApplication`이 나오면 성공입니다. 켜져 있는 동안 `80% EXECUTING`에서 멈춰 보이는 것은 정상입니다. 끌 때는 `Ctrl + C`를 누릅니다.
+
+API 문서는 http://localhost:8080/swagger-ui.html 에서 봅니다.
+
+`failed to connect to the docker API` 에러가 나면 Docker Desktop이 꺼져 있는 것입니다.
+
+### 검사
+
+Docker Desktop을 켠 뒤 실행합니다.
+
+```bash
+./gradlew spotlessApply   # 코드 모양 정리
+./gradlew build           # 코드 모양 검사, 빌드, 테스트
+```
+
+PR을 올리면 GitHub에서 같은 검사를 합니다.
