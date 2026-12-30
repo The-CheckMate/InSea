@@ -1,0 +1,37 @@
+name: Check app
+
+on:
+  pull_request:
+    paths:
+      - fe/**
+      - .github/workflows/fe.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fe-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: fe
+
+jobs:
+  check:
+    name: Lint, typecheck and bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: fe/.nvmrc
+          cache: npm
+          cache-dependency-path: fe/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - name: Bundle screens
+        run: npx expo export --platform android

@@ -16,6 +16,9 @@ be/out/
 node_modules/
 fe/.expo/
 fe/dist/
+fe/android/
+fe/ios/
+fe/expo-env.d.ts
 
 # IDE, OS
 .idea/
