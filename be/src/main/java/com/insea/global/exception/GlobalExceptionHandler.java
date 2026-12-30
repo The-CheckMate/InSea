@@ -8,6 +8,7 @@ import org.springframework.context.MessageSourceResolvable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -25,14 +26,26 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler
     ResponseEntity<Object> handleBusinessException(BusinessException e, WebRequest request) {
         ErrorCode errorCode = e.getErrorCode();
-        return respond(e, errorCode.getStatus(), errorCode, errorCode.getMessage(), request);
+        return respond(
+                e,
+                new HttpHeaders(),
+                errorCode.getStatus(),
+                errorCode,
+                errorCode.getMessage(),
+                request);
     }
 
     @ExceptionHandler
     ResponseEntity<Object> handleUnexpectedException(Exception e, WebRequest request) {
         log.error("처리하지 못한 오류", e);
         ErrorCode errorCode = CommonErrorCode.INTERNAL_SERVER_ERROR;
-        return respond(e, errorCode.getStatus(), errorCode, errorCode.getMessage(), request);
+        return respond(
+                e,
+                new HttpHeaders(),
+                errorCode.getStatus(),
+                errorCode,
+                errorCode.getMessage(),
+                request);
     }
 
     /** {@code @Valid}로 검사한 요청 본문이 잘못된 경우 */
@@ -63,16 +76,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers,
             HttpStatusCode status,
             WebRequest request) {
-        if (body instanceof CommonResponse) {
-            return super.handleExceptionInternal(e, body, headers, status, request);
-        }
         if (status.is5xxServerError()) {
             log.error("처리하지 못한 오류", e);
         }
         ErrorCode errorCode = toErrorCode(status);
-        CommonResponse<Void> response =
-                CommonResponse.failure(status, errorCode, errorCode.getMessage());
-        return super.handleExceptionInternal(e, response, headers, status, request);
+        return respond(e, headers, status, errorCode, errorCode.getMessage(), request);
     }
 
     private ResponseEntity<Object> respondInvalid(
@@ -93,17 +101,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                         .filter(Objects::nonNull)
                         .findFirst()
                         .orElse(errorCode.getMessage());
-        return respond(e, status, errorCode, message, request);
+        return respond(e, new HttpHeaders(), status, errorCode, message, request);
     }
 
     private ResponseEntity<Object> respond(
             Exception e,
+            HttpHeaders headers,
             HttpStatusCode status,
             ErrorCode errorCode,
             String message,
             WebRequest request) {
+        // 형식을 정해 두지 않으면 JSON을 받지 않는다고 한 요청에는 오류를 보내지 못한다.
+        HttpHeaders jsonHeaders = new HttpHeaders();
+        jsonHeaders.putAll(headers);
+        jsonHeaders.setContentType(MediaType.APPLICATION_JSON);
         CommonResponse<Void> response = CommonResponse.failure(status, errorCode, message);
-        return super.handleExceptionInternal(e, response, new HttpHeaders(), status, request);
+        return super.handleExceptionInternal(e, response, jsonHeaders, status, request);
     }
 
     private static ErrorCode toErrorCode(HttpStatusCode status) {
