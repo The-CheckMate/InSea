@@ -13,13 +13,26 @@
 ### 준비
 
 - [Node.js](https://nodejs.org) 24
-- Java 17 (JDK). `JAVA_HOME`이 Java 17 폴더를 가리켜야 합니다.
-- [Android Studio](https://developer.android.com/studio). SDK Manager에서 SDK Platform 37.0과 Build-Tools 37.0.0을 설치하고, `ANDROID_HOME`에 SDK 폴더를 적습니다.
-- 에뮬레이터, 또는 USB 디버깅을 켠 안드로이드 휴대폰
+- Java 17 (JDK)
+- [Android Studio](https://developer.android.com/studio). SDK Manager에서 SDK Platform 37.0과 Build-Tools 37.0.0을 설치합니다.
+- Android Studio의 Virtual Device Manager에서 만든 에뮬레이터, 또는 USB 디버깅을 켠 안드로이드 휴대폰
+
+#### Java와 환경 변수 설정
+
+| | macOS | Windows |
+|---|---|---|
+| Java 17 설치 | `brew install --cask zulu@17` | `winget install Microsoft.OpenJDK.17` |
+| `JAVA_HOME` | `$(/usr/libexec/java_home -v 17)` | 설치할 때 자동으로 설정됨 |
+| `ANDROID_HOME` | `$HOME/Library/Android/sdk` | `%LOCALAPPDATA%\Android\Sdk` |
+| 적는 곳 | `~/.zshrc`에 `export 이름=값` | "시스템 환경 변수 편집"의 사용자 변수 |
+
+설정한 뒤 터미널을 새로 엽니다.
+
+출처: [Expo 문서](https://docs.expo.dev/get-started/set-up-your-environment/?platform=android&device=simulated&mode=development-build&buildEnv=local)
 
 #### Windows에서 한 번만 하는 설정
 
-하지 않으면 `Filename longer than 260 characters` 에러로 빌드가 실패합니다. macOS는 필요 없습니다.
+하지 않으면 `Filename longer than 260 characters` 에러로 빌드가 실패합니다. 260자 제한은 Windows에만 있어 macOS는 필요 없습니다.
 
 1. PowerShell을 관리자 권한으로 열고 긴 경로를 켭니다.
 
@@ -36,7 +49,7 @@
 
 저장소는 `C:\Users\사용자이름\InSea`처럼 짧은 경로에 받습니다. 이미 빌드에 실패했다면 `fe/android` 폴더를 지우고 다시 실행합니다. 그래도 같은 에러가 나면 컴퓨터를 다시 시작합니다.
 
-자세한 설명: [Expo 문서](https://docs.expo.dev/troubleshooting/windows-long-paths/)
+출처: [Expo 문서](https://docs.expo.dev/troubleshooting/windows-long-paths/)
 
 ### 실행
 
@@ -46,8 +59,9 @@ npm ci
 npm run android
 ```
 
-처음에는 앱 전체를 빌드하므로 오래 걸립니다. 다음부터도 같은 명령을 쓰며, 바뀐 부분만 빌드해 더 빨리 끝납니다.
-라이브러리나 `app.json`을 바꿨을 때는 `npx expo prebuild --clean`을 먼저 실행합니다.
+하단에 홈, 금어기, 기록, 도감, 내 정보 탭이 보이면 성공입니다. 서버도 함께 켜려면 새 터미널을 엽니다.
+
+처음에는 앱 전체를 빌드하므로 오래 걸립니다. 라이브러리나 `app.json`을 바꿨을 때는 `npx expo prebuild --clean`을 먼저 실행합니다.
 
 예전 InSea가 설치된 휴대폰에서는 서명이 달라 설치되지 않습니다. 예전 앱을 먼저 지웁니다.
 
@@ -58,12 +72,7 @@ npm run check    # lint, 타입, 코드 모양 검사
 npm run format   # 코드 모양 정리
 ```
 
-PR을 올리면 GitHub에서 같은 검사를 하고, 화면 코드가 앱으로 묶이는지도 확인합니다.
-
-안드로이드 앱 빌드는 시간이 오래 걸려 아래 경우에만 실행합니다. 만들어진 테스트용 앱은 **Actions > Build Android app**의 실행 기록에서 7일 동안 받을 수 있습니다.
-
-- 라이브러리, `app.json`, `assets/`, 빌드 설정을 바꾼 PR
-- `fe/`를 바꾼 PR을 `develop`에 합친 뒤
+`develop`에 합친 앱은 GitHub의 **Actions > Build Android app**에서 7일 동안 내려받을 수 있습니다.
 
 ## 서버 실행하기
 
@@ -96,4 +105,9 @@ Docker Desktop을 켠 뒤 실행합니다.
 ./gradlew build           # 코드 모양 검사, 빌드, 테스트
 ```
 
-PR을 올리면 GitHub에서 같은 검사를 합니다.
+## PR 올리기 전에
+
+바뀐 코드를 AI로 검토합니다. 버그, 보안, 데이터 문제를 찾아 알려줍니다.
+
+- Claude Code: `/insea-review`
+- Codex: `$insea-review`
