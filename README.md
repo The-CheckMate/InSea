@@ -21,7 +21,7 @@ Java와 환경 변수를 설정하는 방법은 [Expo 문서](https://docs.expo.
 
 #### Windows에서 한 번만 하는 설정
 
-하지 않으면 `Filename longer than 260 characters` 에러로 빌드가 실패합니다. macOS는 필요 없습니다.
+하지 않으면 `Filename longer than 260 characters` 에러로 빌드가 실패합니다. 260자 제한은 Windows에만 있어 macOS는 필요 없습니다.
 
 1. PowerShell을 관리자 권한으로 열고 긴 경로를 켭니다.
 
