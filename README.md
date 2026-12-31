@@ -17,6 +17,8 @@
 - [Android Studio](https://developer.android.com/studio). SDK Manager에서 SDK Platform 37.0과 Build-Tools 37.0.0을 설치하고, `ANDROID_HOME`에 SDK 폴더를 적습니다.
 - 에뮬레이터, 또는 USB 디버깅을 켠 안드로이드 휴대폰
 
+Java와 환경 변수를 설정하는 방법은 [Expo 문서](https://docs.expo.dev/get-started/set-up-your-environment/?platform=android&device=physical&mode=development-build&buildEnv=local)에 운영체제별로 나와 있습니다.
+
 #### Windows에서 한 번만 하는 설정
 
 하지 않으면 `Filename longer than 260 characters` 에러로 빌드가 실패합니다. macOS는 필요 없습니다.
